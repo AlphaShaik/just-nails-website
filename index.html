@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Just Nails by JR | Modern Nail Studio, Midrand</title>
+<meta name="description" content="Just Nails by JR: a modern nail studio in Midrand, Gauteng. Nails, beauty, self care. By appointment only." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #1b2213; --bg-2: #232c18; --olive: #6f7f32; --leaf: #8fa14a; --gold: #c9a96a; --blush: #efd3c8;
+    --cream: #f7f2e8; --text: #ece6d6; --muted: rgba(236,230,214,.68); --line: rgba(236,230,214,.14);
+    --l-bg: #f7f2e8; --l-text: #20271a; --l-muted: #5b604c; --l-gold: #8a6a2c; --l-line: rgba(32,39,26,.12);
+    --ease: cubic-bezier(.2,.8,.2,1); --gutter: clamp(16px, 4vw, 56px);
+    --serif: "Cormorant Garamond", Georgia, serif; --sans: Jost, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { font-family: var(--sans); font-weight: 300; color: var(--text); background: var(--bg); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  body.locked { overflow: hidden; }
+  @media (pointer: fine) { html, body, a, button { cursor: none; } }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- calm background: grain + cursor glow + drifting leaves ---------- */
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .bg::after { content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .glow { position: absolute; left: 0; top: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(143,161,74,.22) 0%, rgba(201,169,106,.08) 38%, transparent 66%); will-change: transform; }
+  .glow.two { width: 1200px; height: 1200px; margin: -600px 0 0 -600px; background: radial-gradient(circle, rgba(111,127,50,.16), transparent 62%); }
+  .leaf-w { position: absolute; will-change: transform; }
+  .leaf-w svg { display: block; animation: sway var(--d, 9s) ease-in-out infinite alternate; transform-origin: 20% 80%; }
+  @keyframes sway { from { rotate: -7deg; } to { rotate: 9deg; } }
+  @media (max-width: 760px) { .leaf-w.m-hide { display: none; } }
+
+  main { position: relative; z-index: 2; }
+
+  /* ---------- cursor ---------- */
+  .c-dot, .c-ring { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; border-radius: 50%; transform: translate3d(-100px,-100px,0); }
+  .c-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--gold); transition: background .3s; }
+  .c-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; border: 1.5px solid var(--gold); display: grid; place-items: center;
+    transition: width .4s var(--ease), height .4s var(--ease), margin .4s var(--ease), background .3s, border-color .3s; }
+  .c-ring span { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--bg); opacity: 0; transition: opacity .2s; }
+  .c-ring.is-hover { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: rgba(201,169,106,.12); }
+  .c-ring.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--gold); }
+  .c-ring.is-label span { opacity: 1; }
+  .c-ring.is-down { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .on-light .c-dot { background: var(--l-text); } .on-light .c-ring { border-color: rgba(32,39,26,.7); }
+  .on-light .c-ring.is-label { background: var(--l-text); border-color: var(--l-text); } .on-light .c-ring span { color: var(--cream); }
+  @media (pointer: coarse) { .c-dot, .c-ring { display: none; } }
+
+  /* ---------- header ---------- */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+    padding: 18px var(--gutter); transition: background .4s, padding .4s, backdrop-filter .4s; }
+  header.is-scrolled { background: rgba(27,34,19,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-top: 12px; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand svg { width: 30px; height: 30px; }
+  .brand b { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: .02em; color: var(--cream); line-height: 1; }
+  .brand small { display: block; font-size: 9.5px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin-top: 3px; }
+  nav { display: flex; align-items: center; gap: 30px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  nav a { opacity: .8; transition: opacity .3s, color .3s; } nav a:hover { opacity: 1; color: var(--gold); }
+  .h-actions { display: flex; align-items: center; gap: 12px; }
+  .snd { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; }
+  .snd i { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+  .snd i b { width: 2px; background: var(--gold); height: 4px; border-radius: 2px; transition: height .3s; }
+  .snd.on i b { animation: eq 1s ease-in-out infinite alternate; }
+  .snd.on i b:nth-child(2) { animation-delay: -.4s; } .snd.on i b:nth-child(3) { animation-delay: -.7s; } .snd.on i b:nth-child(4) { animation-delay: -.2s; }
+  @keyframes eq { from { height: 3px; } to { height: 14px; } }
+  .burger { display: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); position: relative; }
+  .burger::before, .burger::after { content: ""; position: absolute; left: 12px; right: 12px; height: 1.5px; background: var(--cream); transition: transform .3s; }
+  .burger::before { top: 16px; } .burger::after { top: 22px; }
+  .drawer-open .burger::before { transform: translateY(3px) rotate(45deg); } .drawer-open .burger::after { transform: translateY(-3px) rotate(-45deg); }
+  .drawer { position: fixed; inset: 0; z-index: 45; background: var(--bg); display: flex; flex-direction: column; justify-content: center; gap: 22px;
+    padding: 0 var(--gutter); opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .drawer a { font-family: var(--serif); font-size: 44px; color: var(--cream); }
+  .drawer-open .drawer { opacity: 1; pointer-events: auto; }
+  @media (max-width: 860px) { nav { display: none; } .burger { display: block; } }
+
+  /* ---------- type + buttons ---------- */
+  .eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; color: var(--cream); letter-spacing: -.01em; }
+  h1 { font-size: clamp(50px, 8.4vw, 128px); line-height: .95; }
+  h1 em, h2 em { font-style: italic; color: var(--gold); }
+  h2 { font-size: clamp(40px, 5.6vw, 82px); line-height: 1; }
+  .lead { color: var(--muted); font-size: clamp(16px, 1.3vw, 19px); max-width: 520px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
+  .btn-gold { background: var(--gold); color: var(--bg); } .btn-gold:hover { background: var(--cream); }
+  .btn-ghost { border: 1px solid rgba(236,230,214,.35); color: var(--cream); } .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .magnetic { display: inline-block; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  section { position: relative; padding: clamp(90px, 12vw, 170px) var(--gutter); }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  section.light { background: var(--l-bg); color: var(--l-text); }
+  .light h2 { color: var(--l-text); } .light .eyebrow { color: var(--l-gold); } .light .lead { color: var(--l-muted); } .light h2 em { color: var(--l-gold); }
+  .light .btn-gold { background: var(--l-text); color: var(--cream); } .light .btn-gold:hover { background: var(--olive); }
+
+  .reveal { opacity: 0; translate: 0 40px; transition: opacity 1.1s var(--ease), translate 1.1s var(--ease), transform .5s var(--ease); }
+  .reveal.is-in { opacity: 1; translate: 0 0; }
+  .d1 { transition-delay: .1s, .1s, 0s; } .d2 { transition-delay: .2s, .2s, 0s; } .d3 { transition-delay: .3s, .3s, 0s; }
+
+  /* ---------- intro ---------- */
+  #intro { position: fixed; inset: 0; z-index: 900; background: var(--cream); color: var(--l-text); display: grid; place-items: center; text-align: center;
+    --r: 0px; -webkit-mask: radial-gradient(circle at var(--ix,50%) var(--iy,62%), transparent var(--r), #000 calc(var(--r) + 1px));
+    mask: radial-gradient(circle at var(--ix,50%) var(--iy,62%), transparent var(--r), #000 calc(var(--r) + 1px)); }
+  #intro .in { display: grid; justify-items: center; gap: 18px; padding: 0 16px; }
+  #intro svg { width: min(240px, 60vw); height: auto; overflow: visible; }
+  #intro .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s var(--ease) forwards; }
+  #intro .pop { opacity: 0; transform-box: fill-box; transform-origin: 15% 85%; scale: .3; animation: pop .9s var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pop { to { opacity: 1; scale: 1; } }
+  #intro .word { font-family: var(--serif); font-size: clamp(44px, 9vw, 84px); line-height: 1; opacity: 0; animation: fadeUp 1s .9s var(--ease) forwards; }
+  #intro .word small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .5em; text-transform: uppercase; color: var(--l-gold); margin-top: 10px; }
+  #intro .verse { font-family: var(--serif); font-style: italic; color: var(--l-muted); font-size: 17px; max-width: 380px; opacity: 0; animation: fadeUp 1s 1.3s var(--ease) forwards; }
+  #intro .enter { margin-top: 8px; opacity: 0; animation: fadeUp 1s 1.6s var(--ease) forwards; background: var(--l-text); color: var(--cream); }
+  #intro .skip { position: absolute; right: var(--gutter); bottom: 24px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--l-muted); }
+  @keyframes fadeUp { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+
+  /* ---------- hero ---------- */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(30px, 5vw, 80px);
+    max-width: 1380px; margin: 0 auto; padding-top: 130px; }
+  .hero-copy { display: grid; gap: 28px; }
+  .rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; transition: width .8s var(--ease); padding-bottom: .08em; }
+  .rotator b { grid-area: 1/1; justify-self: start; white-space: nowrap; font-weight: 400; font-style: italic; color: var(--gold);
+    transform: translateY(110%); transition: transform .8s var(--ease); }
+  .rotator b.is-on { transform: none; } .rotator b.is-out { transform: translateY(-110%); }
+  .hero-meta { display: flex; gap: 26px; flex-wrap: wrap; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+  .hero-meta span { display: flex; align-items: center; gap: 8px; } .hero-meta span::before { content: "✦"; color: var(--gold); font-size: 10px; }
+
+  .stage { position: relative; height: min(78vh, 680px); }
+  .stage .branch { position: absolute; left: -12%; top: -6%; width: 78%; z-index: 3; overflow: visible; pointer-events: none; }
+  .branch .stem { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .branch.go .stem { transition: stroke-dashoffset 2.2s var(--ease); stroke-dashoffset: 0; }
+  .branch .lf { transform-box: fill-box; opacity: 0; scale: .2; transition: opacity .8s var(--ease), scale .9s var(--ease); }
+  .branch.go .lf { opacity: 1; scale: 1; }
+  .shot { position: absolute; border-radius: 200px 200px 22px 22px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: var(--bg-2); }
+  .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .shot.a { width: 54%; aspect-ratio: 4/5.4; right: 4%; top: 6%; z-index: 2; }
+  .shot.b { width: 40%; aspect-ratio: 4/5; left: 4%; bottom: 2%; z-index: 1; border-radius: 22px; }
+  .shot.c { width: 30%; aspect-ratio: 1; right: 0; bottom: -2%; z-index: 4; border-radius: 50%; border: 6px solid var(--bg); }
+  .par { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+  .par .shot { pointer-events: auto; }
+  .tilt { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .5s var(--ease); }
+  .tilt.is-tilting { transition: transform .12s linear; }
+  .tilt::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; z-index: 2;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255,255,255,.16), transparent 60%); }
+  .tilt:hover::before { opacity: 1; }
+  .tilt.reveal.is-tilting { transition: opacity 1.1s var(--ease), translate 1.1s var(--ease), transform .12s linear; }
+  .scroll-hint { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+    display: grid; justify-items: center; gap: 10px; }
+  .scroll-hint i { width: 1px; height: 44px; background: linear-gradient(var(--gold), transparent); animation: drop 2s ease-in-out infinite; transform-origin: top; }
+  @keyframes drop { 0% { scale: 1 0; } 50% { scale: 1 1; } 100% { scale: 1 1; opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 120px; padding-bottom: 110px; min-height: auto; }
+    .stage { height: 118vw; max-height: 560px; }
+    .scroll-hint { display: none; }
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; position: relative; z-index: 2; }
+  .mq-track { display: flex; width: max-content; will-change: transform; }
+  .mq-track span { font-family: var(--serif); font-size: clamp(34px, 4.6vw, 64px); font-style: italic; color: var(--cream); padding: 0 28px; white-space: nowrap; display: flex; align-items: center; gap: 56px; }
+  .mq-track span::after { content: ""; width: 26px; height: 14px; border-radius: 50%; background: var(--leaf); rotate: -30deg; opacity: .8; }
+
+  /* ---------- gallery (drag carousel) ---------- */
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(40px, 5vw, 70px); }
+  .sec-head > div { display: grid; gap: 20px; }
+  .view { overflow: hidden; touch-action: pan-y; margin: 0 calc(var(--gutter) * -1); padding: 10px var(--gutter) 30px; user-select: none; -webkit-user-select: none; }
+  .track { display: flex; gap: clamp(14px, 2vw, 26px); width: max-content; will-change: transform; }
+  .card { width: clamp(240px, 24vw, 340px); flex: none; position: relative; }
+  .card .ph { aspect-ratio: 4/5; border-radius: 18px; overflow: hidden; background: #e8e0cf; position: relative; }
+  .card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: scale 1s var(--ease); }
+  .card:hover img { scale: 1.06; }
+  .card figcaption { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; font-size: 14px; color: var(--l-muted); }
+  .card figcaption b { font-family: var(--serif); font-weight: 500; font-size: 21px; color: var(--l-text); line-height: 1.2; }
+  .card figcaption i { white-space: nowrap; padding-top: 6px; font-style: normal; font-size: 12px; letter-spacing: .2em; color: var(--l-gold); }
+  .drag-note { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--l-muted); display: flex; align-items: center; gap: 10px; }
+  .progress { height: 1px; background: var(--l-line); margin-top: 6px; position: relative; }
+  .progress i { position: absolute; left: 0; top: -1px; height: 3px; width: 22%; background: var(--l-text); border-radius: 3px; }
+
+  /* ---------- styles (tilt cards) ---------- */
+  .styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .style-card { position: relative; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: rgba(35,44,24,.6); min-height: 520px;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 30px; isolation: isolate; }
+  .style-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; opacity: .62; transition: opacity .6s, scale 1.2s var(--ease); }
+  .style-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 25%, rgba(20,26,13,.94) 88%); }
+  .style-card:hover img { opacity: .85; scale: 1.05; }
+  .style-card .n { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 20px; }
+  .style-card h3 { font-family: var(--serif); font-weight: 500; font-size: 36px; color: var(--cream); line-height: 1.05; margin: 8px 0 10px; }
+  .style-card p { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 960px) { .styles { grid-template-columns: 1fr; } .style-card { min-height: 420px; } }
+
+  /* ---------- faith ---------- */
+  .faith { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 6vw, 100px); align-items: center; }
+  .faith .art { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; }
+  .faith .art svg { width: 100%; height: 100%; overflow: visible; }
+  .faith blockquote { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; color: var(--l-text); }
+  .faith blockquote em { color: var(--l-gold); }
+  .faith cite { display: block; margin-top: 22px; font-style: normal; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--l-gold); }
+  .faith .note { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--l-line); color: var(--l-muted); max-width: 560px; display: grid; gap: 12px; }
+  .faith .note b { font-weight: 500; color: var(--l-text); }
+  @media (max-width: 900px) { .faith { grid-template-columns: 1fr; } .faith .art { max-width: 340px; margin: 0 auto; } }
+
+  /* ---------- booking (expanding panels) + phone ---------- */
+  .book { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .panels { display: flex; gap: 14px; height: 460px; margin-top: 46px; }
+  .chapter { flex: 1; border-radius: 22px; border: 1px solid var(--line); padding: 26px; position: relative; overflow: hidden;
+    transition: flex .7s var(--ease), background .5s; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; background: rgba(35,44,24,.5); }
+  .chapter.is-active { flex: 3.2; background: rgba(111,127,50,.22); border-color: rgba(201,169,106,.4); }
+  .chapter .num { font-family: var(--serif); font-size: 54px; color: var(--gold); line-height: 1; font-style: italic; }
+  .chapter .vt { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: opacity .3s; }
+  .chapter.is-active .vt { opacity: 0; position: absolute; }
+  .chapter .ch-body { opacity: 0; transition: opacity .4s; width: min(380px, 100%); }
+  .chapter.is-active .ch-body { opacity: 1; transition-delay: .25s; }
+  .ch-body h3 { font-family: var(--serif); font-weight: 500; font-size: 34px; color: var(--cream); line-height: 1.05; margin-bottom: 10px; }
+  .ch-body p { color: var(--muted); }
+  @media (max-width: 960px) {
+    .book { grid-template-columns: 1fr; }
+    .panels { flex-direction: column; height: auto; }
+    .chapter { min-height: 0; gap: 14px; } .chapter .vt { writing-mode: horizontal-tb; transform: none; }
+    .chapter .ch-body { display: none; opacity: 1; } .chapter.is-active .ch-body { display: block; } .chapter.is-active .vt { display: none; }
+  }
+  .phone-w { justify-self: center; position: relative; }
+  .phone { width: min(300px, 72vw); aspect-ratio: 9/19.3; border-radius: 46px; padding: 11px; background: linear-gradient(145deg, #3a4426, #12170b);
+    box-shadow: 0 50px 100px rgba(0,0,0,.5), inset 0 0 0 1.5px rgba(201,169,106,.45); position: relative; }
+  .phone .scr { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #000; }
+  .phone .scr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+  .phone .scr img.on { opacity: 1; animation: kb 6s linear forwards; }
+  @keyframes kb { from { scale: 1.02; } to { scale: 1.14; } }
+  .phone .notch { position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 90px; height: 24px; border-radius: 20px; background: #000; z-index: 3; }
+  .phone .ui { position: absolute; inset: auto 0 0 0; z-index: 2; padding: 70px 18px 22px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  .phone .ui .who { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: #fff; }
+  .phone .ui .who img { position: static; opacity: 1; width: 30px; height: 30px; border-radius: 50%; animation: none; }
+  .phone .ui p { font-size: 12.5px; color: rgba(255,255,255,.85); margin-top: 8px; }
+  .phone .bars { position: absolute; top: 52px; left: 16px; right: 16px; z-index: 3; display: flex; gap: 4px; }
+  .phone .bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+  .phone .bars i b { display: block; height: 100%; width: 0; background: #fff; }
+  .phone .bars i.done b { width: 100%; } .phone .bars i.run b { animation: bar 4.2s linear forwards; }
+  @keyframes bar { to { width: 100%; } }
+  .phone-w .badge { position: absolute; left: -118px; top: 18%; background: var(--cream); color: var(--l-text); border-radius: 16px; padding: 12px 16px; font-size: 13px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.3); display: flex; gap: 10px; align-items: center; animation: bob 5s ease-in-out infinite alternate; }
+  .phone-w .badge b { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--l-gold); }
+  @keyframes bob { from { translate: 0 -8px; } to { translate: 0 8px; } }
+  @media (max-width: 1100px) { .phone-w .badge { left: auto; right: -10px; top: -22px; } }
+
+  /* ---------- CTA + footer ---------- */
+  .cta { text-align: center; }
+  .cta .wrap { display: grid; justify-items: center; gap: 28px; }
+  .cta h2 { font-size: clamp(54px, 9vw, 140px); }
+  .cta .avatar { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 1px solid var(--l-line); background: #fff; }
+  .socials { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .soc { width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--l-line); display: grid; place-items: center; transition: background .3s, color .3s; }
+  .soc svg { width: 20px; height: 20px; fill: currentColor; }
+  .soc:hover { background: var(--l-text); color: var(--cream); }
+  footer { position: relative; z-index: 2; padding: 40px var(--gutter); display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+    font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { translate: none; } .leaf-w svg, .scroll-hint i, .phone-w .badge, .phone .scr img.on { animation: none; }
+    .branch .stem { stroke-dashoffset: 0; } .branch .lf { opacity: 1; scale: 1; }
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- reusable olive leaf -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bb052"/><stop offset="1" stop-color="#4f5e22"/></linearGradient>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5c25a"/><stop offset=".6" stop-color="#6f7f32"/><stop offset="1" stop-color="#3c4717"/></linearGradient>
+    <symbol id="leaf" viewBox="0 0 120 40"><path d="M2 20 C 30 -4, 86 -2, 118 20 C 86 42, 30 44, 2 20 Z" fill="url(#lg)"/><path d="M4 20 C 40 18, 80 18, 116 20" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div id="intro" aria-label="Welcome">
+  <div class="in">
+    <svg viewBox="0 0 260 120" aria-hidden="true">
+      <path class="draw" pathLength="1" d="M10 100 C 70 90, 140 70, 250 18" stroke="#4f5e22" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <g class="pop" style="animation-delay:.5s"><use href="#leaf" x="56" y="58" width="60" height="20" transform="rotate(-38 86 68)"/></g>
+      <g class="pop" style="animation-delay:.7s"><use href="#leaf" x="96" y="80" width="56" height="19" transform="rotate(18 124 89)"/></g>
+      <g class="pop" style="animation-delay:.9s"><use href="#leaf" x="150" y="32" width="58" height="19" transform="rotate(-44 179 41)"/></g>
+      <g class="pop" style="animation-delay:1.1s"><use href="#leaf" x="180" y="56" width="52" height="17" transform="rotate(10 206 64)"/></g>
+      <g class="pop" style="animation-delay:1.25s"><ellipse cx="44" cy="96" rx="11" ry="14" fill="url(#og)" transform="rotate(-20 44 96)"/></g>
+    </svg>
+    <div class="word">Just Nails<small>by JR</small></div>
+    <p class="verse">"But I am like a green olive tree in the house of God." Psalm 52:8</p>
+    <span class="magnetic" data-magnetic><button class="btn enter" id="enter" data-cursor="Enter">Step inside</button></span>
+  </div>
+  <button class="skip" id="skip">Skip</button>
+</div>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow two" id="glow2"></div>
+  <div class="glow" id="glow"></div>
+  <div id="leaves"></div>
+</div>
+<div class="c-dot"></div><div class="c-ring"><span></span></div>
+
+<header id="hdr">
+  <a class="brand" href="#top" aria-label="Just Nails by JR, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#leaf" x="8" y="6" width="30" height="10" transform="rotate(-40 23 11)"/><use href="#leaf" x="10" y="18" width="26" height="9" transform="rotate(14 23 22)"/><ellipse cx="11" cy="30" rx="7" ry="8.5" fill="url(#og)"/></svg>
+    <span><b>Just Nails</b><small>by JR</small></span>
+  </a>
+  <nav>
+    <a href="#work">Work</a><a href="#styles">Styles</a><a href="#faith">Our heart</a><a href="#book">Book</a>
+  </nav>
+  <div class="h-actions">
+    <button class="snd" id="snd" aria-label="Toggle sound" data-cursor="Sound"><i><b></b><b></b><b></b><b></b></i></button>
+    <button class="burger" id="burger" aria-label="Menu"></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#work">Work</a><a href="#styles">Styles</a><a href="#faith">Our heart</a><a href="#book">Book</a>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Modern Nail Studio · Midrand</p>
+      <h1 class="reveal d1">Nails that<br>feel like <span class="rotator" id="rot"><b class="is-on">grace.</b><b>almond.</b><b>chrome.</b><b>florals.</b><b>french.</b></span></h1>
+      <p class="lead reveal d2">Clean, modern sets done with care, by appointment only. Nails, beauty and a little self care in Midrand, Gauteng.</p>
+      <div class="row reveal d3">
+        <span class="magnetic" data-magnetic><a class="btn btn-gold" href="https://www.instagram.com/just.nails_jr/" target="_blank" rel="noopener" data-cursor="Book">Book an appointment ↗</a></span>
+        <span class="magnetic" data-magnetic><a class="btn btn-ghost" href="#work">See the work</a></span>
+      </div>
+      <div class="hero-meta reveal d3"><span>Nails</span><span>Beauty</span><span>Self care</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <svg class="branch" id="branch" viewBox="0 0 420 300" aria-hidden="true">
+        <path class="stem" pathLength="1" d="M20 280 C 110 230, 200 150, 410 40" stroke="#6f7f32" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="par" data-depth="30"><figure class="shot a tilt" data-cursor="View"><img src="assets/img/post12.jpg" alt="Blush almond nails with gold star and loop charms" /></figure></div>
+      <div class="par" data-depth="-20"><figure class="shot b tilt" data-cursor="View"><img src="assets/img/post04.jpg" alt="Ice-blue french tips with white snowflake art" /></figure></div>
+      <div class="par" data-depth="45"><figure class="shot c tilt" data-cursor="View"><img src="assets/img/post08.jpg" alt="Soft sheer pink short nails" /></figure></div>
+    </div>
+    <div class="scroll-hint"><i></i>Scroll</div>
+  </section>
+
+  <div class="marquee" id="mq" data-cursor="Swipe"><div class="mq-track" id="mt">
+    <span>Nails</span><span>Beauty</span><span>Self care</span><span>By appointment only</span><span>Midrand, Gauteng</span>
+  </div></div>
+
+  <!-- WORK -->
+  <section class="light" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow reveal">Recent sets</p><h2 class="reveal d1">Fresh from <em>the studio.</em></h2></div>
+        <div><p class="lead reveal">A few favourites from the Instagram feed. Bring your own inspo or pick a look from here.</p>
+          <div class="drag-note reveal">← Drag to browse →</div></div>
+      </div>
+      <div class="view" id="view" data-cursor="Drag"><div class="track" id="track"></div></div>
+      <div class="progress"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <!-- STYLES -->
+  <section id="styles">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="eyebrow reveal">What we love doing</p><h2 class="reveal d1">Three ways to <em>wear it.</em></h2></div>
+        <p class="lead reveal">Every set starts with a chat about shape, length and colour. Ask in your DM for current pricing.</p>
+      </div>
+      <div class="styles">
+        <article class="style-card tilt reveal" data-cursor="Look"><img src="assets/img/post05.jpg" alt="Milky white french tips" /><span class="n">i.</span><h3>French &amp; tips</h3><p>Milky classics, ombré and coloured tips, from subtle to statement.</p></article>
+        <article class="style-card tilt reveal d1" data-cursor="Look"><img src="assets/img/post07.jpg" alt="Glossy ocean-blue nails" /><span class="n">ii.</span><h3>Colour &amp; gloss</h3><p>One bold shade done perfectly: true red, ocean blue, soft nude.</p></article>
+        <article class="style-card tilt reveal d2" data-cursor="Look"><img src="assets/img/post06.jpg" alt="Black nails with lilac floral art" /><span class="n">iii.</span><h3>Art &amp; charms</h3><p>Florals, snowflakes, glitter and gold charms, placed with care.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAITH -->
+  <section class="light" id="faith">
+    <div class="wrap faith">
+      <div class="art reveal">
+        <svg viewBox="0 0 400 400" id="bigBranch" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(32,39,26,.1)"/>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(138,106,44,.25)" stroke-dasharray="2 8"/>
+          <path d="M70 330 C 140 270, 220 190, 340 70" stroke="#4f5e22" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Our heart</p>
+        <blockquote class="reveal d1">"But I am like a green <em>olive tree</em> in the house of God: I trust in the mercy of God for ever and ever."<cite>Psalm 52:8</cite></blockquote>
+        <div class="note reveal d2">
+          <p>The olive branch in our name comes from this verse. As a Christian studio we choose to <b>honour God</b> and keep our business <b>aligned with our faith</b>.</p>
+          <p>Thank you for respecting that, and for continuing to support Just Nails.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book">
+    <div class="wrap book">
+      <div>
+        <p class="eyebrow reveal">How to book</p>
+        <h2 class="reveal d1">By appointment, <em>always.</em></h2>
+        <div class="panels" id="panels">
+          <div class="chapter is-active" data-cursor="Open"><span class="num">01</span><span class="vt">Find your look</span>
+            <div class="ch-body"><h3>Find your look</h3><p>Browse the sets above or on Instagram and TikTok, or save your own inspiration photos.</p></div></div>
+          <div class="chapter" data-cursor="Open"><span class="num">02</span><span class="vt">Send a message</span>
+            <div class="ch-body"><h3>Send a message</h3><p>DM us on Instagram with your inspo and a day that suits you. We'll confirm your slot.</p></div></div>
+          <div class="chapter" data-cursor="Open"><span class="num">03</span><span class="vt">Come and unwind</span>
+            <div class="ch-body"><h3>Come and unwind</h3><p>Visit the studio in Midrand, sit back, and leave with nails you love.</p></div></div>
+        </div>
+      </div>
+      <div class="phone-w reveal d2">
+        <div class="phone" data-cursor="Follow">
+          <div class="scr" id="scr">
+            <div class="notch"></div>
+            <div class="bars" id="bars"></div>
+            <div class="ui"><div class="who"><img src="assets/img/logo.jpg" alt="" />just.nails_jr</div><p>Nails ✦ Beauty ✦ Self care</p></div>
+          </div>
+        </div>
+        <div class="badge"><b>✦</b>By appointment<br>only</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="light cta" id="contact">
+    <div class="wrap">
+      <div class="avatar reveal"><img src="assets/img/logo.jpg" alt="Just Nails by JR logo" /></div>
+      <p class="eyebrow reveal">Ready when you are</p>
+      <h2 class="reveal d1">Book your <em>set.</em></h2>
+      <p class="lead reveal d2">Send a DM on Instagram to book. Follow the WhatsApp channel and TikTok for new work.</p>
+      <div class="row reveal d2" style="justify-content:center">
+        <span class="magnetic" data-magnetic><a class="btn btn-gold" href="https://www.instagram.com/just.nails_jr/" target="_blank" rel="noopener" data-cursor="DM">Message on Instagram ↗</a></span>
+      </div>
+      <div class="socials reveal d3">
+        <span class="magnetic" data-magnetic><a class="soc" href="https://www.instagram.com/just.nails_jr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8.2c-.1-1.6-.4-3-1.6-4.1-1.1-1.1-2.5-1.5-4.1-1.6-1.6-.1-6.5-.1-8.1 0-1.6.1-3 .4-4.1 1.6C2.9 5.2 2.6 6.6 2.5 8.2c-.1 1.6-.1 6.5 0 8.1.1 1.6.4 3 1.6 4.1 1.1 1.1 2.5 1.5 4.1 1.6 1.6.1 6.5.1 8.1 0 1.6-.1 3-.4 4.1-1.6 1.1-1.1 1.5-2.5 1.6-4.1.1-1.6.1-6.5 0-8.1Zm-2.1 9.8a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9Z"/></svg></a></span>
+        <span class="magnetic" data-magnetic><a class="soc" href="https://www.tiktok.com/@just.nails_jr" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.8l-1-.1Z"/></svg></a></span>
+        <span class="magnetic" data-magnetic><a class="soc" href="https://whatsapp.com/channel/0029VaYBz7BHwXb99rvANj1c" target="_blank" rel="noopener" aria-label="WhatsApp channel"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.8.9 3.8.8.6-.1 1.8-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.7-.4ZM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>© <span id="yr"></span> Just Nails by JR</span>
+  <span>Midrand, Gauteng · By appointment only</span>
+  <span>Psalm 52:8</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+const fine = matchMedia('(pointer: fine)').matches;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---------- data ---------- */
+const WORK = [
+  ['post12', 'Gold charm almonds', 'Blush'],
+  ['post04', 'Snowflake tips', 'Ice blue'],
+  ['post03', 'Classic red', 'Gloss'],
+  ['post06', 'Midnight florals', 'Art'],
+  ['post07', 'Ocean chrome', 'Colour'],
+  ['post05', 'Milky french', 'Tips'],
+  ['post10', 'Pink blossom tips', 'Art'],
+  ['post09', 'Pink shimmer', 'Glitter'],
+  ['post02', 'Soft nude square', 'Nude'],
+  ['post11', 'Rose almond', 'Pink'],
+  ['post08', 'Sheer pink', 'Natural'],
+];
+const track = $('#track');
+track.innerHTML = WORK.map(([f, t, k], i) => `<figure class="card"><div class="ph"><img src="assets/img/${f}.jpg" alt="${t}" loading="lazy" draggable="false"/></div><figcaption><b>${t}</b><i>${String(i + 1).padStart(2, '0')} · ${k}</i></figcaption></figure>`).join('');
+
+/* ---------- pointer ---------- */
+const P = { x: innerWidth / 2, y: innerHeight * .4, px: innerWidth / 2, py: innerHeight * .4, vx: 0, vy: 0, moved: false, active: false };
+const setP = (x, y) => { P.x = x; P.y = y; P.moved = true; P.active = true; };
+addEventListener('pointermove', e => setP(e.clientX, e.clientY), { passive: true });
+addEventListener('touchmove', e => { const t = e.touches[0]; if (t) setP(t.clientX, t.clientY); }, { passive: true });
+
+/* ---------- sound (generated, starts on first gesture) ---------- */
+const S = { ctx: null, on: true, last: -1 };
+try { if (localStorage.getItem('jn-sound') === 'off') S.on = false; } catch (_) {}
+const sndBtn = $('#snd'); sndBtn.classList.toggle('on', S.on);
+function ac() { if (!S.ctx) { try { S.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (_) {} } if (S.ctx?.state === 'suspended') S.ctx.resume(); return S.ctx; }
+function tone(freq, dur, vol, type = 'sine', when = 0) {
+  const c = ac(); if (!c || !S.on) return;
+  const t = c.currentTime + when, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .05);
+}
+const NOTES = [659.3, 740, 830.6, 987.8, 1108.7];   // E major pentatonic
+function tick() { let i; do { i = Math.floor(Math.random() * NOTES.length); } while (i === S.last); S.last = i; tone(NOTES[i], .35, .035); tone(NOTES[i] * 2, .2, .01); }
+function chime() { [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(f * (1 + (Math.random() - .5) * .004), 1.8, .05, 'sine', i * .09)); }
+sndBtn.addEventListener('click', () => { S.on = !S.on; sndBtn.classList.toggle('on', S.on); try { localStorage.setItem('jn-sound', S.on ? 'on' : 'off'); } catch (_) {} if (S.on) tick(); });
+let lastHover = null;
+document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const b = e.target.closest('.btn, .soc, nav a, .chapter'); if (b && b !== lastHover) tick(); lastHover = b; });
+
+/* ---------- intro ---------- */
+const intro = $('#intro'); let seen = false;
+try { seen = sessionStorage.getItem('jn-intro') === '1'; } catch (_) {}
+function startPage() { document.body.classList.remove('locked'); kickHero(); }
+function closeIntro(e) {
+  try { sessionStorage.setItem('jn-intro', '1'); } catch (_) {}
+  if (e && e.clientX) { intro.style.setProperty('--ix', e.clientX + 'px'); intro.style.setProperty('--iy', e.clientY + 'px'); }
+  chime(); startPage();
+  const st = { r: 0 }, R = Math.hypot(innerWidth, innerHeight);
+  gsap.to(st, { r: R, duration: 1.3, ease: 'power3.inOut', onUpdate: () => intro.style.setProperty('--r', st.r + 'px'), onComplete: () => intro.style.display = 'none' });
+}
+if (seen || reduce) { intro.style.display = 'none'; startPage(); }
+else { $('#enter').addEventListener('click', closeIntro); $('#skip').addEventListener('click', () => { try { sessionStorage.setItem('jn-intro', '1'); } catch (_) {} intro.style.display = 'none'; startPage(); }); }
+
+/* ---------- hero branch: leaves along the stem ---------- */
+const branch = $('#branch'), stem = branch.querySelector('.stem'), L = stem.getTotalLength ? null : null;
+const NS = 'http://www.w3.org/2000/svg', bLeaves = [];
+const spots = [[.12, -1], [.22, 1], [.33, -1], [.44, 1], [.55, -1], [.66, 1], [.77, -1], [.88, 1], [.97, -1]];
+spots.forEach(([k, side], i) => {
+  const pt = stem.getPointAtLength(k * stem.getTotalLength()), pt2 = stem.getPointAtLength(Math.min(k + .02, 1) * stem.getTotalLength());
+  const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI + side * 38;
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'lf'); g.style.transitionDelay = (.3 + k * 1.6) + 's';
+  const s = 1 - k * .35, w = 74 * s, h = 24 * s;
+  g.innerHTML = `<use href="#leaf" x="0" y="${-h / 2}" width="${w}" height="${h}"/>`;
+  g.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang})`);
+  branch.appendChild(g); bLeaves.push({ g, x: pt.x, y: pt.y, ang, cur: 0 });
+});
+[[.18, 1, 13], [.5, -1, 11], [.72, 1, 10]].forEach(([k, side, r]) => {
+  const pt = stem.getPointAtLength(k * stem.getTotalLength());
+  const e = document.createElementNS(NS, 'ellipse'); e.setAttribute('class', 'lf'); e.style.transitionDelay = (.8 + k * 1.6) + 's';
+  e.setAttribute('cx', pt.x + side * 4); e.setAttribute('cy', pt.y + r + 4); e.setAttribute('rx', r * .8); e.setAttribute('ry', r); e.setAttribute('fill', 'url(#og)');
+  branch.appendChild(e);
+});
+function kickHero() { requestAnimationFrame(() => branch.classList.add('go')); }
+function updateBranch() {
+  const r = branch.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const sx = r.width / 420, sy = r.height / 300;
+  for (const l of bLeaves) {
+    const lx = r.left + l.x * sx, ly = r.top + l.y * sy, dx = P.x - lx, dy = P.y - ly, d = Math.hypot(dx, dy);
+    const push = fine ? Math.max(0, 1 - d / 220) * (dx > 0 ? -1 : 1) * 22 : 0;
+    l.cur += (push - l.cur) * .08;
+    l.g.setAttribute('transform', `translate(${l.x} ${l.y}) rotate(${(l.ang + l.cur).toFixed(2)})`);
+  }
+}
+
+/* ---------- faith branch (static art, gently follows cursor) ---------- */
+const big = $('#bigBranch'), bigLeaves = [];
+(() => {
+  const p = big.querySelector('path'), len = p.getTotalLength();
+  for (let i = 0; i < 12; i++) {
+    const k = .06 + i * .078, side = i % 2 ? 1 : -1, pt = p.getPointAtLength(k * len), pt2 = p.getPointAtLength(Math.min(k + .02, 1) * len);
+    const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI + side * 40, s = 1.15 - k * .5;
+    const g = document.createElementNS(NS, 'g'); g.innerHTML = `<use href="#leaf" x="0" y="${-14 * s}" width="${86 * s}" height="${28 * s}"/>`;
+    big.appendChild(g); bigLeaves.push({ g, x: pt.x, y: pt.y, ang, ph: i * .7 });
+  }
+  [[.3, 14], [.52, 12], [.7, 11]].forEach(([k, r]) => { const pt = p.getPointAtLength(k * len); const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('cx', pt.x + 6); e.setAttribute('cy', pt.y + r + 6); e.setAttribute('rx', r * .8); e.setAttribute('ry', r); e.setAttribute('fill', 'url(#og)'); big.appendChild(e); });
+})();
+function updateBig(t) {
+  const r = big.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const s = r.width / 400;
+  for (const l of bigLeaves) {
+    const lx = r.left + l.x * s, ly = r.top + l.y * s, d = Math.hypot(P.x - lx, P.y - ly);
+    const sway = Math.sin(t * .9 + l.ph) * 4 + (fine ? Math.max(0, 1 - d / 200) * 18 * Math.sign(lx - P.x || 1) : 0);
+    l.cur = (l.cur || 0) + (sway - (l.cur || 0)) * .08;
+    l.g.setAttribute('transform', `translate(${l.x} ${l.y}) rotate(${(l.ang + l.cur).toFixed(2)})`);
+  }
+}
+
+/* ---------- drifting leaves in the background ---------- */
+const leafLayer = $('#leaves');
+const LEAVES = [[8, 22, 90, .25, 0], [86, 14, 70, .4, 1], [70, 58, 110, .18, 1], [14, 74, 64, .5, 0], [48, 90, 80, .3, 1], [92, 82, 56, .55, 1], [34, 40, 46, .6, 1]];
+const bgLeaves = LEAVES.map(([x, y, w, depth, mHide], i) => {
+  const el = document.createElement('div'); el.className = 'leaf-w' + (mHide ? ' m-hide' : '');
+  el.style.left = x + '%'; el.style.top = y + '%'; el.style.opacity = .16 + depth * .35;
+  el.innerHTML = `<svg width="${w}" height="${w / 3}" style="--d:${7 + i * 1.3}s;rotate:${(i * 47) % 360}deg"><use href="#leaf" width="${w}" height="${w / 3}"/></svg>`;
+  leafLayer.appendChild(el); return { el, depth, x: 0, y: 0 };
+});
+function updateLeaves() {
+  const sy = scrollY;
+  for (const l of bgLeaves) {
+    const tx = (P.x - innerWidth / 2) * l.depth * -.06, ty = -sy * l.depth * .35 % (innerHeight * 1.4) + (P.y - innerHeight / 2) * l.depth * -.06;
+    l.x += (tx - l.x) * .05; l.y += (ty - l.y) * .08;
+    l.el.style.transform = `translate3d(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px,0)`;
+  }
+}
+
+/* ---------- cursor glow ---------- */
+const glow = $('#glow'), glow2 = $('#glow2'); const G = { x: innerWidth * .7, y: innerHeight * .4, x2: innerWidth * .2, y2: innerHeight * .8 };
+function updateGlow(t) {
+  const tx = P.active && fine ? P.x : innerWidth * (.5 + .3 * Math.sin(t * .15)), ty = P.active && fine ? P.y : innerHeight * (.45 + .2 * Math.cos(t * .12));
+  G.x += (tx - G.x) * .06; G.y += (ty - G.y) * .06;
+  G.x2 += (innerWidth * (.3 + .25 * Math.cos(t * .07)) - G.x2) * .02; G.y2 += (innerHeight * (.7 + .15 * Math.sin(t * .09)) - G.y2) * .02;
+  glow.style.transform = `translate3d(${G.x.toFixed(1)}px,${G.y.toFixed(1)}px,0)`;
+  glow2.style.transform = `translate3d(${G.x2.toFixed(1)}px,${G.y2.toFixed(1)}px,0)`;
+}
+
+/* ---------- cursor ---------- */
+const dot = $('.c-dot'), ring = $('.c-ring'), ringTxt = ring.querySelector('span');
+const R = { x: P.x, y: P.y }; let hoverEl = null;
+document.addEventListener('pointerover', e => { hoverEl = e.target.closest('[data-cursor],[data-hover],a,button'); });
+addEventListener('pointerdown', () => ring.classList.add('is-down'));
+addEventListener('pointerup', () => ring.classList.remove('is-down'));
+function updateCursor() {
+  if (!fine) return;
+  R.x += (P.x - R.x) * .2; R.y += (P.y - R.y) * .2;
+  dot.style.transform = `translate3d(${P.x}px,${P.y}px,0)`;
+  ring.style.transform = `translate3d(${R.x}px,${R.y}px,0)`;
+  const label = hoverEl?.closest('[data-cursor]')?.dataset.cursor;
+  ring.classList.toggle('is-label', !!label); ring.classList.toggle('is-hover', !!hoverEl && !label);
+  if (label) ringTxt.textContent = label;
+}
+let lightCheck = 0;
+function updateOnLight() {
+  if (!fine || ++lightCheck % 6) return;
+  const el = document.elementFromPoint(P.x, P.y);
+  document.body.classList.toggle('on-light', !!el?.closest('section.light') && !el.closest('.btn-gold'));
+}
+
+/* ---------- magnetic ---------- */
+const mags = $$('[data-magnetic]').map(el => ({ el, x: 0, y: 0 }));
+function updateMagnets() {
+  if (!fine) return;
+  for (const m of mags) {
+    const r = m.el.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > innerHeight + 100 || !r.width) continue;
+    const cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
+    const dx = P.x - cx, dy = P.y - cy, inside = Math.hypot(dx, dy) < Math.max(r.width, r.height) / 2 + 60;
+    const tx = inside ? Math.max(-6, Math.min(6, dx * .2)) : 0, ty = inside ? Math.max(-6, Math.min(6, dy * .25)) : 0;
+    m.x += (tx - m.x) * .18; m.y += (ty - m.y) * .18;
+    m.el.style.transform = `translate3d(${m.x.toFixed(2)}px,${m.y.toFixed(2)}px,0)`;
+  }
+}
+
+/* ---------- tilt ---------- */
+$$('.tilt').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--mx', px * 100 + '%'); el.style.setProperty('--my', py * 100 + '%');
+    if (fine) { el.classList.add('is-tilting'); el.style.setProperty('--ry', (px - .5) * 9 + 'deg'); el.style.setProperty('--rx', (.5 - py) * 9 + 'deg'); }
+  });
+  el.addEventListener('pointerleave', () => { el.classList.remove('is-tilting'); el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+});
+
+/* ---------- hero parallax ---------- */
+const pars = $$('.par').map(el => ({ el, d: +el.dataset.depth, x: 0, y: 0 }));
+function updatePar() {
+  if (scrollY > innerHeight * 1.2) return;
+  const k = innerWidth < 900 ? .4 : 1;
+  for (const p of pars) {
+    const tx = fine ? (P.x / innerWidth - .5) * p.d * k : 0, ty = (fine ? (P.y / innerHeight - .5) * p.d * k : 0) - scrollY * p.d * .004 * k;
+    p.x += (tx - p.x) * .07; p.y += (ty - p.y) * .07;
+    p.el.style.transform = `translate3d(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px,0)`;
+  }
+}
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+/* ---------- light sections spread in like ink from the cursor ---------- */
+if (!reduce) {
+  const lights = $$('section.light');
+  lights.forEach(sec => { sec.style.clipPath = 'circle(1px at 50% 0px)'; });
+  const revealLight = sec => {
+    if (sec._started) return; sec._started = true;
+    const r = sec.getBoundingClientRect();
+    const x = (P.active && fine ? P.x : innerWidth / 2) - r.left, y = Math.max(0, (P.active && fine ? P.y : innerHeight * .8) - r.top);
+    const RR = Math.max(Math.hypot(x, y), Math.hypot(r.width - x, y), Math.hypot(x, r.height - y), Math.hypot(r.width - x, r.height - y)) + 20;
+    const st = { r: 0 }; const done = () => { gsap.killTweensOf(st); sec.style.clipPath = ''; };
+    gsap.to(st, { r: RR, duration: 1.3, ease: 'power3.inOut', onUpdate: () => sec.style.clipPath = `circle(${Math.max(st.r, 1)}px at ${x}px ${y}px)`, onComplete: done });
+    setTimeout(done, 2600);
+  };
+  const lio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && revealLight(e.target)), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+  lights.forEach(s => lio.observe(s));
+  const backup = setInterval(() => {
+    let left = 0;
+    lights.forEach(s => { if (s._started) return; left++; const r = s.getBoundingClientRect(); if (r.top < innerHeight * .88 && r.bottom > 0) revealLight(s); });
+    if (!left) clearInterval(backup);
+  }, 400);
+}
+
+/* ---------- word rotator ---------- */
+const rot = $('#rot'), words = [...rot.children]; let wi = 0;
+const fitRot = () => rot.style.width = words[wi].offsetWidth + 'px';
+document.fonts.ready.then(fitRot); addEventListener('resize', fitRot);
+if (!reduce) setInterval(() => {
+  const old = words[wi]; old.classList.remove('is-on'); old.classList.add('is-out');
+  wi = (wi + 1) % words.length; words[wi].classList.add('is-on'); fitRot();
+  setTimeout(() => { old.style.transition = 'none'; old.classList.remove('is-out'); void old.offsetWidth; old.style.transition = ''; }, 820);
+}, 2400);
+
+/* ---------- marquee ---------- */
+const mq = $('#mq'), mt = $('#mt'); mt.innerHTML += mt.innerHTML + mt.innerHTML;
+let mx = 0, mSpeed = -50, mDir = -1, over = false;
+mq.onpointerenter = () => over = true; mq.onpointerleave = () => over = false;
+function updateMarquee(dt) {
+  if (reduce) return;
+  if (over && Math.abs(P.vx) > .5) mDir = Math.sign(P.vx);
+  mSpeed += ((mDir * 50 + (over ? P.vx * 12 : 0)) - mSpeed) * .08; mx += mSpeed * dt;
+  const third = mt.scrollWidth / 3; if (mx < -third) mx += third; if (mx > 0) mx -= third;
+  mt.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
+}
+
+/* ---------- drag carousel ---------- */
+const view = $('#view'), prog = $('#prog');
+let tx = 0, tv = 0, dragging = false, lastX = 0, moved = 0;
+const tMin = () => Math.min(0, view.clientWidth - track.scrollWidth - 40);
+view.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; tv = 0; moved = 0; view.setPointerCapture(e.pointerId); });
+view.addEventListener('pointermove', e => { if (!dragging) return; const d = e.clientX - lastX; lastX = e.clientX; tx += d; tv = d; moved += Math.abs(d); });
+['pointerup', 'pointercancel'].forEach(t => view.addEventListener(t, () => { if (dragging && moved > 30) tick(); dragging = false; }));
+view.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tv = -e.deltaX * .4; } }, { passive: false });
+function updateCarousel() {
+  const r = view.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  if (!dragging) { tx += tv; tv *= .93; const min = tMin(); if (tx > 0) tx += -tx * .15; if (tx < min) tx += (min - tx) * .15; }
+  track.style.transform = `translate3d(${tx.toFixed(1)}px,0,0)`;
+  const min = tMin(), k = min ? Math.min(1, Math.max(0, tx / min)) : 0;
+  prog.style.left = (k * 78) + '%';
+}
+
+/* ---------- expanding panels ---------- */
+const chapters = $$('.chapter');
+chapters.forEach(c => { const on = () => chapters.forEach(o => o.classList.toggle('is-active', o === c));
+  c.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); }); c.addEventListener('click', on); });
+
+/* ---------- phone story slideshow ---------- */
+const STORY = ['post12', 'post04', 'post06', 'post10', 'post07', 'post03'];
+const scr = $('#scr'), bars = $('#bars');
+bars.innerHTML = STORY.map(() => '<i><b></b></i>').join('');
+const sImgs = STORY.map(f => { const im = document.createElement('img'); im.src = `assets/img/${f}.jpg`; im.alt = ''; im.loading = 'lazy'; scr.insertBefore(im, scr.querySelector('.ui')); return im; });
+let si = -1, storyTimer = null, phoneVisible = false;
+function nextStory() {
+  si = (si + 1) % STORY.length;
+  sImgs.forEach((im, i) => { im.classList.toggle('on', i === si); });
+  [...bars.children].forEach((b, i) => { b.className = i < si ? 'done' : i === si ? 'run' : ''; });
+}
+new IntersectionObserver(es => es.forEach(e => {
+  phoneVisible = e.isIntersecting;
+  if (phoneVisible && !storyTimer) { nextStory(); storyTimer = setInterval(nextStory, 4200); }
+  if (!phoneVisible && storyTimer) { clearInterval(storyTimer); storyTimer = null; }
+}), { threshold: .2 }).observe(scr);
+
+/* ---------- header + drawer ---------- */
+const hdr = $('#hdr');
+$('#burger').addEventListener('click', () => document.body.classList.toggle('drawer-open'));
+$$('#drawer a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('drawer-open')));
+
+/* ---------- one loop ---------- */
+let lastT = performance.now(), running = true;
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { lastT = performance.now(); requestAnimationFrame(loop); } });
+function loop(now) {
+  if (!running) return;
+  const dt = Math.min((now - lastT) / 1000, .05), t = now / 1000; lastT = now;
+  P.vx = P.x - P.px; P.vy = P.y - P.py; P.px = P.x; P.py = P.y;
+  hdr.classList.toggle('is-scrolled', scrollY > 40);
+  updateCursor(); updateOnLight(); updateMagnets(); updateGlow(t); updateLeaves(); updatePar();
+  updateBranch(); updateBig(t); updateMarquee(dt); updateCarousel();
+  P.moved = false;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
